@@ -12,7 +12,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const token = await core.getIDToken('https://mergify.com');
+            const token = await core.getIDToken('https://api.mergify.com');
             core.setOutput('id_token', token);
       - name: Exchange with Mergify
         run: |
