@@ -16,7 +16,6 @@ jobs:
             core.setOutput('id_token', token);
       - name: Exchange with Mergify
         run: |
-          echo "ID_TOKEN_LEN=${#{{ steps.token.outputs.id_token }}}"
           resp=$(curl -s -X POST https://api.mergify.com/v1/ci/oidc/exchange \
             -H "Content-Type: application/json" \
             -d "{\"id_token\": \"${{ steps.token.outputs.id_token }}\"}")
